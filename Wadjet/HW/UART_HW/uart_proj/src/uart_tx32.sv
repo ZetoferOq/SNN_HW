@@ -1,4 +1,7 @@
-module uart_tx32 (
+module uart_tx32 #(
+    parameter CLK_FREQ = 100000000,
+    parameter BAUD     = 115200
+)(
     input  logic        clk_i,
     input  logic        rstn_i,
     input  logic [31:0] data32_i,
@@ -13,7 +16,10 @@ module uart_tx32 (
     logic tx8_start;
     logic tx8_busy;
 
-    uart_tx8 uart8_inst (
+    uart_tx8 #(
+        .CLK_FREQ(CLK_FREQ),
+        .BAUD    (BAUD)
+    ) uart8_inst (
         .clk_i(clk_i),
         .rstn_i(rstn_i),
         .data8_i(data_byte),
