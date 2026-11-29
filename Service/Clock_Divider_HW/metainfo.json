@@ -1,4 +1,5 @@
 {
     "unit": "Service",
-    "module": "Clock_Divider_HW"
+    "module": "Clock_Divider_HW",
+    "top": "clk_divider"
 }

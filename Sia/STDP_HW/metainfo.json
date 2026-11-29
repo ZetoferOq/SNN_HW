@@ -1,6 +1,7 @@
 {
     "unit": "Sia",
     "module": "STDP_HW",
+    "top": "stdp",
     "dependencies":
     [
         "Service/Fixed_Point_Arithmetic_HW"

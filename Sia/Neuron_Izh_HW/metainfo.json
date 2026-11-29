@@ -1,6 +1,7 @@
 {
     "unit": "Sia",
     "module": "Neuron_Izh_HW",
+    "top": "neuron_izh",
     "dependencies":
     [
         "Sia/Dendrite_HW",

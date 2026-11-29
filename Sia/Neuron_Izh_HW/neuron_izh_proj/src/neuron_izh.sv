@@ -6,9 +6,14 @@ module neuron_izh #(
     input  logic clk_i,
     input  logic rstn_i,
     input  logic signed [BIT_WIDTH-1:0] port_i [PORTS_CNT],
-    output logic spike_o
+    output logic spike_o,
+    output logic signed [BIT_WIDTH-1:0] dbg_conn_signal_o  // Wadjet debug tap (additive, output-only)
 );
     logic signed [BIT_WIDTH-1:0] conn_signal;
+
+    always_comb begin
+        dbg_conn_signal_o = conn_signal;
+    end
 
     dendrite #(
         .PORTS_CNT(PORTS_CNT),
@@ -30,4 +35,3 @@ module neuron_izh #(
     );
 
 endmodule
-

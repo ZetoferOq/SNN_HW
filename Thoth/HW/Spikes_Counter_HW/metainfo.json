@@ -1,4 +1,5 @@
 {
     "unit": "Thoth",
-    "module": "Spikes_Counter_HW"
+    "module": "Spikes_Counter_HW",
+    "top": "spikes_counter"
 }

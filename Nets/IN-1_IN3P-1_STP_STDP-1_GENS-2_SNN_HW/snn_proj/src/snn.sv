@@ -17,7 +17,7 @@ module snn #(
     logic slow_clk_raw;
     logic slow_clk;
     (* dont_touch = "true" *)  clk_divider #(
-        .TARGET_FREQUENCY(1000000)  // 1 MHz 
+        .TARGET_FREQUENCY(1000000)  // 1 MHz
         //.TARGET_FREQUENCY(10000000)  // 10 MHz
         //.TARGET_FREQUENCY(20000000)  // 20 MHz
         //.TARGET_FREQUENCY(25000000)  // 25 MHz

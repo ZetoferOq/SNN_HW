@@ -1,4 +1,5 @@
 {
     "unit": "Wadjet",
-    "module": "UART_HW"
+    "module": "UART_HW",
+    "top": "top_example"
 }

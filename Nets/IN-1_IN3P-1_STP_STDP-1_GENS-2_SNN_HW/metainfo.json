@@ -1,6 +1,7 @@
 {
     "unit": "Nets",
     "module": "IN-1_IN3P-1_STP_STDP-1_GENS-2_SNN_HW",
+    "top": "snn",
     "dependencies":
     [
         "Service/Clock_Divider_HW",

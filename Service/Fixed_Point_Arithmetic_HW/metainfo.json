@@ -1,4 +1,5 @@
 {
     "unit": "Service",
-    "module": "Fixed_Point_Arithmetic_HW"
+    "module": "Fixed_Point_Arithmetic_HW",
+    "top": null
 }

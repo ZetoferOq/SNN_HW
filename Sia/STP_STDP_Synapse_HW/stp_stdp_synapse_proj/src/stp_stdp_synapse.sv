@@ -11,7 +11,8 @@ module stp_stdp_synapse #(
     input  logic rstn_i,
     input  logic signed spike_pre_i,
     input  logic signed spike_post_i,
-    output logic signed [SYN_BIT_WIDTH-1:0] signal_o
+    output logic signed [SYN_BIT_WIDTH-1:0] signal_o,
+    output logic signed [STDP_BIT_WIDTH-1:0] dbg_weight_o  // Wadjet debug taps (additive, output-only)
 );
     fixed_point_arithmetic_if #(.BIT_WIDTH(SYN_BIT_WIDTH), .FRAC_BITS(SYN_FRAC_BITS)) fixp_if();
     
@@ -39,6 +40,10 @@ module stp_stdp_synapse #(
         .spike_post_i(spike_post_i),
         .weight_o(weight)
     );
+
+    always_comb begin
+        dbg_weight_o = weight;
+    end
 
     always_comb begin
         if (SYN_FRAC_BITS > STP_FRAC_BITS)

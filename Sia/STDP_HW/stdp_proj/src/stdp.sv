@@ -6,7 +6,9 @@ module stdp #(
     input logic rstn_i,
     input  logic signed spike_pre_i,
     input  logic signed spike_post_i,
-    output logic signed [BIT_WIDTH-1:0] weight_o
+    output logic signed [BIT_WIDTH-1:0] weight_o,
+    output logic signed [BIT_WIDTH-1:0] dbg_trace_pre_o,  // Wadjet debug taps (additive, output-only)
+    output logic signed [BIT_WIDTH-1:0] dbg_trace_post_o  // Wadjet debug taps (additive, output-only)
 );
     import stdp_pkg::*;
 
@@ -31,22 +33,27 @@ module stdp #(
     always_comb begin
         k1_trace_pre = f_exp(trace_pre, NEG_ONE_DIV_TAU_DECAY_PRE);
         k1_trace_post = f_exp(trace_post, NEG_ONE_DIV_TAU_DECAY_POST);
-        
+
         k2_trace_pre = trace_pre + fixp_if.mul(DT, k1_trace_pre);
         k2_trace_post = trace_post + fixp_if.mul(DT, k1_trace_post);
-        
+
         k3_trace_pre = k1_trace_pre + f_exp(k2_trace_pre, NEG_ONE_DIV_TAU_DECAY_PRE);
         k3_trace_post = k1_trace_post + f_exp(k2_trace_post, NEG_ONE_DIV_TAU_DECAY_POST);
-        
+
         if (spike_post_i == 1'b1)
             trace_pre_contrib = fixp_if.mul(fixp_if.mul(LEARNING_RATE,(ONE - weight_o)),trace_pre);
         else
             trace_pre_contrib = '0;
-        
+
         if (spike_pre_i == 1'b1)
             trace_post_contrib = fixp_if.mul(fixp_if.mul(fixp_if.mul(LEARNING_RATE,ASYMMETRY),weight_o),trace_post);
         else
             trace_post_contrib = '0;
+    end
+
+    always_comb begin
+        dbg_trace_pre_o  = trace_pre;
+        dbg_trace_post_o = trace_post;
     end
 
     always_ff @(posedge clk_i or negedge rstn_i) begin
@@ -60,5 +67,5 @@ module stdp #(
             weight_o <= weight_o + trace_pre_contrib - trace_post_contrib;
         end
     end
-    
+
 endmodule

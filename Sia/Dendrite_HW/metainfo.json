@@ -1,4 +1,5 @@
 {
     "unit": "Sia",
-    "module": "Dendrite_HW"
+    "module": "Dendrite_HW",
+    "top": "dendrite"
 }

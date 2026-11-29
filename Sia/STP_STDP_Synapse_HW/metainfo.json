@@ -1,6 +1,7 @@
 {
     "unit": "Sia",
     "module": "STP_STDP_Synapse_HW",
+    "top": "stp_stdp_synapse",
     "dependencies":
     [
         "Sia/STDP_HW",

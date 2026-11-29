@@ -1,4 +1,5 @@
 {
     "unit": "Thoth",
-    "module": "Signal_Generator_HW"
+    "module": "Signal_Generator_HW",
+    "top": "signal_generator_const"
 }

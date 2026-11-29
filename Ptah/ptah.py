@@ -53,6 +53,7 @@ def warn(msg):
 
 def error(msg):
     print(f"(ERROR) {msg}")
+    input("(ERROR) Press any key to exit")
     sys.exit(1)
 
 def is_positive_numeric(s: str) -> bool:
@@ -70,9 +71,7 @@ def parse_module_metainfo(file_path: Path):
         return None
 
     with open(file_path, 'r', encoding="utf-8") as f:
-        metainfo_data = json.load(f)
-
-    return metainfo_data.get(DEPS_FILED_NAME, None)
+        return json.load(f)
 
 
 class Module:
@@ -82,7 +81,10 @@ class Module:
         self.name = module_path.name
 
         # Raw dep strings from metainfo.json (repo-root relative)
-        self.dep_names = parse_module_metainfo(self.path / MODULE_METAINFO_FILE_NAME) or []
+        metainfo = parse_module_metainfo(self.path / MODULE_METAINFO_FILE_NAME) or {}
+        self.dep_names     = metainfo.get(DEPS_FILED_NAME, []) or []
+        self.has_top_field = "top" in metainfo          # May be null
+        self.top_name      = metainfo.get("top", None)  # The top module name
 
         # Filled in later by BuildSystem once all modules are known
         self.dep_ids = []        # resolved module IDs ("u.m")
@@ -167,6 +169,26 @@ class BuildSystem:
                         module.missing_deps.append(dep_name)
                     else:
                         module.dep_ids.append(dep_id)
+
+    def _resolve_top(self, module):
+        if not module.has_top_field:
+            error(f"[{module.name}] '{MODULE_METAINFO_FILE_NAME}' is missing the required "
+                  f"\"top\" field. Add '\"top\": \"<top_module>\"' "
+                  f"(or '\"top\": null' for a library with no top).")
+
+        # explicit null -> library
+        if module.top_name is None:
+            warn(f"[{module.name}] \"top\" is null: no top module will be set (library).")
+            return None
+
+        top = module.top_name
+        src_names = [p.stem for p in module.src_files]
+
+        if top not in src_names:
+            error(f"[{module.name}] No file '{top}{SRS_FILES_EXT}' found in the module's src."
+                  f"Src files: {[p.name for p in module.src_files]}.")
+
+        return top
 
     def _sorted_module_ids(self, module_ids):
         return sorted(module_ids, key=lambda x: (int(x.split(".")[0]), int(x.split(".")[1])))
@@ -336,16 +358,21 @@ class BuildSystem:
                 warn(f"\tmissing dependency: '{missing}'")
 
             collected = self.resolve_module(module)
+
+            top = self._resolve_top(module)
+
             log(f"design={len(collected['src'])} "
                 f"sim={len(collected['sim'])} "
-                f"xdc={len(collected['xdc'])}")
+                f"xdc={len(collected['xdc'])} "
+                f"top={top}")
 
             tcl_text = generate_tcl(
                 module,
                 collected['src'],
                 collected['sim'],
                 collected['xdc'],
-                self.fpga_part
+                self.fpga_part,
+                top
             )
 
             out_path = self.workdir / f"build_{module.name}.tcl"
@@ -362,7 +389,7 @@ def paths_to_tcl(paths):
     return " ".join(f'"{p.as_posix()}"' for p in paths)
 
 
-def generate_tcl(module, design, sim, xdc, fpga_part):
+def generate_tcl(module, design, sim, xdc, fpga_part, top=None):
     proj_name = module.name
     build_dir = f"{BUILD_DIR_PREFIX}{proj_name}"
 
@@ -370,8 +397,9 @@ def generate_tcl(module, design, sim, xdc, fpga_part):
         "# Auto-generated Vivado script",
         f"# Module: {module.name}",
         f"# Part:   {fpga_part}",
+        f"# Top:    {top if top else '(none)'}",
         "",
-        f"create_project {proj_name} {build_dir} -part {fpga_part} -force",
+        f"create_project {{{proj_name}}} {{{build_dir}}} -part {fpga_part} -force",
         "",
     ]
 
@@ -388,12 +416,14 @@ def generate_tcl(module, design, sim, xdc, fpga_part):
     if xdc:
         lines.append(f"add_files -fileset constrs_1 {paths_to_tcl(xdc)}")
 
+    lines.append("")
+    if top:
+        lines.append(f"set_property top {{{top}}} [current_fileset]")
     lines += [
-        "",
-        f"set_property top {proj_name} [current_fileset]",
         f'puts "Project created: {proj_name}"',
         "",
     ]
+
     return "\n".join(lines)
 ######### TCL HELPERS END
 

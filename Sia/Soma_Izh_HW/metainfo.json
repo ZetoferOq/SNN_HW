@@ -1,6 +1,7 @@
 {
     "unit": "Sia",
     "module": "Soma_Izh_HW",
+    "top": "soma_izh",
     "dependencies":
     [
         "Service/Fixed_Point_Arithmetic_HW"
