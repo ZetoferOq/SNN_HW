@@ -35,7 +35,6 @@ See the `docs` directory to find out how to use project.
 - [ ] Add Configurator script to easily create Network with any topology.
 - [ ] [Blocked] Provide a simple interface for connecting the UART module for data logging.
 
-
 ## Ptah
 
 ### `ptah.py` - Build Vivado project script
