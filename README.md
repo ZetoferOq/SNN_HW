@@ -2,11 +2,11 @@
 
 ## Units
 
-**Ptah**: Project Builder
+**Ptah**: Project Builder ([How To Docs](./Ptah/docs))
 
 **Sia**: Compute Unit
 
-**Wadjet**: Debug Unit
+**Wadjet**: Debug Unit ([How To Docs](./Wadjet/docs))
 
 **Thoth**: IO Unit
 
@@ -54,14 +54,16 @@ See the `docs` directory to find out how to use project.
   - [ ] [Blocked] Soma_Izh_Simpl_HW
 
 ## Wadjet
-- [ ] Rate how often to send data from FPGA to PC. (Research)
-- [ ] Flexible connection of the module to other modules. (HW)
-  - [ ] Connecting to single module.
-  - [ ] Connecting to multiple modules.
-- [ ] Add multi-producer support. (SW + HW)
-- [ ] Prepare data for transmission: Add Sync bits (4 bytes `0xAABBCCDD`). (SW + HW)s
+- [X] Rate how often to send data from FPGA to PC. (Research)
+  **RESULT:** Every tick of compute system
+- [X] Flexible connection of the module to other modules. (HW)
+  - [X] Connecting to single module.
+  - [X] Connecting to multiple modules.
+- [X] Add multi-producer support. (SW + HW)
+- [X] Prepare data for transmission: Add Sync bits (4 bytes `0xAABBCCDD`). (SW + HW)s
 - [ ] Logging received data into the .log text file. (SW)
-- [ ] Charts plotter. (SW)
+- [X] Charts plotter. (SW)
+- [ ] Make the Wadjet software more user‑friendly. Launch via File Explorer — no terminal required.
 
 ## Thoth
 - [ ] Implement signal reading from FPGA pin using Arduino. (SW + HW)

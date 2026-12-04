@@ -13,22 +13,25 @@ set_property CFGBVS VCCO [current_design]
 
 ## CLOCK SIGNAL ########################################################################################################################
 set_property -dict {PACKAGE_PIN W5 IOSTANDARD LVCMOS33} [get_ports clk_i]
-#create_clock -period 10 -name clk_i -waveform {0 5} -add [get_ports clk_i]
-create_clock -period 100.000 -name clk_i -waveform {0.000 50.000} -add [get_ports clk_i]
+create_clock -period 10 -name clk_i -waveform {0 5} -add [get_ports clk_i]
 create_generated_clock -name slow_clk -source [get_ports clk_i] -divide_by 100 [get_pins u_bufg_slow_clk/O]
+# NOTE: no set_clock_groups here. This net has no CDC between clk_i and slow_clk
+# (slow_clk is an exact generated clock, and everything else runs on slow_clk),
+# so Vivado should time them together. Declaring them asynchronous would hide any real cross-domain path.
 #--------------------------------------------------------------------------------------------------------------------------------------#
 #set_property -dict { PACKAGE_PIN W5    IOSTANDARD LVCMOS33 } [get_ports {CK}];
 #create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports {CK}];
 #--------------------------------------------------------------------------------------------------------------------------------------#
-#set_property PACKAGE_PIN W5 [get_ports clk]
-        #set_property IOSTANDARD LVCMOS33 [get_ports clk]
-        #create_clock -add -name sys_clk_pin -period 10.00 -waveform {0 5} [get_ports clk]
 ########################################################################################################################################
 
 
 
 ## SWITCHES ############################################################################################################################
 set_property -dict { PACKAGE_PIN R2    IOSTANDARD LVCMOS33 } [get_ports {rstn_i}]
+
+# rstn_i is an asynchronous board switch (no data path to time); without this
+# Vivado warns that an input delay is missing on rstn_i relative to clk_i.
+set_false_path -from [get_ports rstn_i]
 #--------------------------------------------------------------------------------------------------------------------------------------#
 #set_property -dict { PACKAGE_PIN V17    IOSTANDARD LVCMOS33 } [get_ports {SW[0]}];
 #set_property -dict { PACKAGE_PIN V16    IOSTANDARD LVCMOS33 } [get_ports {SW[1]}];
@@ -100,6 +103,9 @@ set_property -dict { PACKAGE_PIN P3    IOSTANDARD LVCMOS33 } [get_ports { leds_n
 set_property -dict { PACKAGE_PIN N3    IOSTANDARD LVCMOS33 } [get_ports { leds_n1_o[5] }];
 set_property -dict { PACKAGE_PIN P1    IOSTANDARD LVCMOS33 } [get_ports { leds_n1_o[6] }];
 set_property -dict { PACKAGE_PIN L1    IOSTANDARD LVCMOS33 } [get_ports { leds_n1_o[7] }];
+# LED outputs are slow/visual only; no on-chip output timing to meet.
+set_false_path -to [get_ports {leds_n0_o[*]}]
+set_false_path -to [get_ports {leds_n1_o[*]}]
 #--------------------------------------------------------------------------------------------------------------------------------------#
 #set_property -dict { PACKAGE_PIN U16   IOSTANDARD LVCMOS33 } [get_ports { LED[0] }];
 #set_property -dict { PACKAGE_PIN E19   IOSTANDARD LVCMOS33 } [get_ports { LED[1] }];

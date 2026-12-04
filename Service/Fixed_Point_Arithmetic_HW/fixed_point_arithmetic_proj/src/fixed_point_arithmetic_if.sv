@@ -2,24 +2,9 @@ interface fixed_point_arithmetic_if #(
     parameter int BIT_WIDTH = 32,
     parameter int FRAC_BITS = 20
 )();
-
-    /* Fixed-point multiply function */
-    /*
-    function automatic logic signed [BIT_WIDTH-1:0] mul (
-    input logic signed [BIT_WIDTH-1:0] a,
-    input logic signed [BIT_WIDTH-1:0] b
-    );
-        logic signed [2*BIT_WIDTH-1:0] product;
-        begin
-            product = a * b;
-            mul = product >>> FRAC_BITS;
-        end
-    endfunction
-    //*/
-    
-    ///*
-    localparam logic signed [BIT_WIDTH-1:0] MAX_VAL = (1 <<< (BIT_WIDTH - 1)) - 1;
-    localparam logic signed [BIT_WIDTH-1:0] MIN_VAL = -(1 <<< (BIT_WIDTH - 1));
+    /* Width-safe limits (a 32-bit `1 <<< 31` would overflow; concat does not) */
+    localparam logic signed [BIT_WIDTH-1:0] MAX_VAL = {1'b0, {(BIT_WIDTH-1){1'b1}}};
+    localparam logic signed [BIT_WIDTH-1:0] MIN_VAL = {1'b1, {(BIT_WIDTH-1){1'b0}}};
 
     // Fixed-point multiply with rounding and saturation
     function automatic logic signed [BIT_WIDTH-1:0] mul (
@@ -53,26 +38,25 @@ interface fixed_point_arithmetic_if #(
                 mul = shifted_result[BIT_WIDTH-1:0];
         end
     endfunction
-    //*/
-    
+
     function automatic logic signed [BIT_WIDTH-1:0] sum (
         input logic signed [BIT_WIDTH-1:0] a,
         input logic signed [BIT_WIDTH-1:0] b
     );
         logic signed [BIT_WIDTH:0] extended_sum;
-        
+
         begin
             extended_sum = a + b;
             // Optional rounding: add 1 LSB if sum is positive and LSB of extended_sum is 1 (round half up)
             extended_sum = extended_sum + (extended_sum[0] & ~extended_sum[BIT_WIDTH]);
-            
+
             // If sign of a == sign of b but sign of sum != sign of a, overflow occurred
             if ((a[BIT_WIDTH-1] == b[BIT_WIDTH-1]) && (extended_sum[BIT_WIDTH] != a[BIT_WIDTH-1])) begin
                 // Saturate to max or min depending on sign
                 if (a[BIT_WIDTH-1] == 1'b0)
-                    sum = MAX_VAL; // positive overflow
+                    sum = MAX_VAL; // Positive overflow
                 else
-                    sum = MIN_VAL; // negative overflow
+                    sum = MIN_VAL; // Negative overflow
             end else begin
                 // No overflow, just assign lower bits
                 sum = extended_sum[BIT_WIDTH-1:0];
@@ -86,23 +70,23 @@ interface fixed_point_arithmetic_if #(
     );
         logic signed [BIT_WIDTH-1:0] neg_b;
         logic signed [BIT_WIDTH:0] extended_diff;
-        
+
         begin
             neg_b = -b;
             extended_diff = a + neg_b;
-            
+
             // If sign of a == sign of b but sign of sum != sign of a, overflow occurred
             if ((a[BIT_WIDTH-1] == neg_b[BIT_WIDTH-1]) && (extended_diff[BIT_WIDTH] != a[BIT_WIDTH-1])) begin
                 // Saturate to max or min depending on sign
                 if (a[BIT_WIDTH-1] == 1'b0)
-                    diff = MAX_VAL; // positive overflow
+                    diff = MAX_VAL; // Positive overflow
                 else
-                    diff = MIN_VAL; // negative overflow
+                    diff = MIN_VAL; // Negative overflow
             end else begin
                 // No overflow, just assign lower bits
                  diff = extended_diff[BIT_WIDTH-1:0];
             end
         end
     endfunction
-    
+
 endinterface

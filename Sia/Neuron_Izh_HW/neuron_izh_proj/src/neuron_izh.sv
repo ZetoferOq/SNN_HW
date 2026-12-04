@@ -7,7 +7,9 @@ module neuron_izh #(
     input  logic rstn_i,
     input  logic signed [BIT_WIDTH-1:0] port_i [PORTS_CNT],
     output logic spike_o,
-    output logic signed [BIT_WIDTH-1:0] dbg_conn_signal_o  // Wadjet debug tap (additive, output-only)
+    output logic signed [BIT_WIDTH-1:0] dbg_conn_signal_o,  // Wadjet debug tap (additive, output-only)
+    output logic signed [BIT_WIDTH-1:0] dbg_u_o,            // Wadjet debug tap (additive, output-only); Forwarded from the inner soma_izh
+    output logic signed [BIT_WIDTH-1:0] dbg_v_o             // Wadjet debug tap (additive, output-only); Forwarded from the inner soma_izh
 );
     logic signed [BIT_WIDTH-1:0] conn_signal;
 
@@ -31,7 +33,9 @@ module neuron_izh #(
         .clk_i(clk_i),
         .rstn_i(rstn_i),
         .signal_i(conn_signal),
-        .spike_o(spike_o)
+        .spike_o(spike_o),
+        .dbg_u_o(dbg_u_o),
+        .dbg_v_o(dbg_v_o)
     );
 
 endmodule

@@ -9,12 +9,13 @@ module spikes_counter #(
     output logic [LED_FIRST_IDX:LED_LAST_IDX] leds
 );
     import spikes_counter_pkg::*;
-    
+
     logic [COUNTER_BIT_WIDTH-1:0] counter;
-    logic [$clog2(LED_LAST_IDX-LED_FIRST_IDX+1):0] led_index; 
-    
-    logic [LED_LAST_IDX:LED_FIRST_IDX] leds_signal;
-    
+    logic [$clog2(LED_LAST_IDX-LED_FIRST_IDX+1)-1:0] led_index;
+
+    /* Same index order as the `leds` port so `leds <= leds_signal` is a plain copy. */
+    logic [LED_FIRST_IDX:LED_LAST_IDX] leds_signal;
+
     always_ff @(posedge clk_i or negedge rstn_i) begin
         if (~rstn_i) begin
             counter <= '0;
@@ -24,22 +25,22 @@ module spikes_counter #(
         end else begin
             if (spike == 1'b1)
                 counter <= counter + 1;
-            else
-                counter <= counter;
-            
+
             // Move led every NSPIKES
             if (counter == NSPIKES) begin
-                if (led_index == LED_LAST_IDX) begin
-                    led_index <= 0;
-                end else begin
-                    led_index <= led_index + 1;
-                end
                 counter <= '0;
-                leds_signal <= 1'b1 << led_index;
-            end else begin
-                leds <= leds_signal;
+                if (led_index == LED_LAST_IDX)
+                    led_index <= '0;
+                else
+                    led_index <= led_index + 1;
+
+                /* One-hot, indexed (avoids the 1-bit shift-width pitfall). */
+                leds_signal <= '0;
+                leds_signal[led_index] <= 1'b1;
             end
-        end 
+
+            leds <= leds_signal;
+        end
     end
 
 endmodule

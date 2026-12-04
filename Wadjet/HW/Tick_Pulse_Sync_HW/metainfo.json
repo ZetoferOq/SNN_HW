@@ -1,0 +1,5 @@
+{
+    "unit": "Wadjet",
+    "module": "Tick_Pulse_Sync_HW",
+    "top": "tick_pulse_sync"
+}

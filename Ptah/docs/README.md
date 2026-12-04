@@ -91,6 +91,7 @@ Nets
 {
     "unit": "<Unit_Name>",
     "module": "<Module_Name>",
+    "top": "<Top_Module_File_Name>",
     "dependencies":
     [
         "<Unit_Name>/<Module_Name>",
@@ -104,6 +105,7 @@ Nets
 {
     "unit": "<Unit_Name>",
     "module": "<Module_Name>",
+    "top": "<Top_Module_File_Name>",
     "dependencies":
     [
         "<Unit_Name>/HW/<Module_Name>",
@@ -116,6 +118,18 @@ Nets
 ``` json
 {
     "unit": "<Unit_Name>",
-    "module": "<Module_Name>"
+    "module": "<Module_Name>",
+    "top": "<Top_Module_File_Name>"
 }
 ```
+
+- Top module field:
+``` json
+{
+    ...
+    "top": "<Top_Module_File_Name>"
+    ...
+}
+```
+
+`"<Top_Module_File_Name>"` is the name of the file with top-module. If there is no top module (ex: for library) - value `null` is used.

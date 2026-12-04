@@ -53,8 +53,6 @@ module top_example (
         .tx32_busy_o(tx_busy)
     );
 
-    assign is_multiple = (counter % 1000000 == 0);
-   
     always_ff @(posedge clk_i) begin
         if (!rstn_i) begin
             tx_data <= 32'h0;

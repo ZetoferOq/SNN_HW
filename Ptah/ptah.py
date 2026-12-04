@@ -22,7 +22,7 @@ FPGA_PART = "xc7a35tcpg236-1"
 MODULE_METAINFO_FILE_NAME = 'metainfo.json'
 DEPS_FILED_NAME = 'dependencies'    # Scope: metainfo file
 MODULE_PROJECT_DIR_SUFFIX = '_proj'
-SRS_DIR_NAME = 'src'                # Scope: project
+SRC_DIR_NAME = 'src'                # Scope: project
 SIM_DIR_NAME = 'sim'                # Scope: project
 CONSTRS_DIR_NAME = 'constrs'        # Scope: project
 SRS_FILES_EXT = '.sv'               # Scope: project
@@ -87,8 +87,8 @@ class Module:
         self.top_name      = metainfo.get("top", None)  # The top module name
 
         # Filled in later by BuildSystem once all modules are known
-        self.dep_ids = []        # resolved module IDs ("u.m")
-        self.missing_deps = []   # raw strings that couldn't be resolved
+        self.dep_ids = []        # Resolved module IDs ("u.m")
+        self.missing_deps = []   # Raw strings that couldn't be resolved
 
         self.src_files = []
         self.sim_files = []
@@ -100,7 +100,7 @@ class Module:
 
         for proj in proj_dirs:
             proj = proj.resolve()
-            self.src_files.extend(sorted((proj / SRS_DIR_NAME).glob(f"*{SRS_FILES_EXT}")))
+            self.src_files.extend(sorted((proj / SRC_DIR_NAME).glob(f"*{SRS_FILES_EXT}")))
             self.sim_files.extend(sorted((proj / SIM_DIR_NAME).glob(f"*{SIM_FILES_EXT}")))
             self.xdc_files.extend(sorted((proj / CONSTRS_DIR_NAME).glob(f"*{CONSTRS_FILES_EXT}")))
 
@@ -361,16 +361,19 @@ class BuildSystem:
 
             top = self._resolve_top(module)
 
+            # Only the selected (root) module contributes the board XDC
+            xdc_files = module.xdc_files
+
             log(f"design={len(collected['src'])} "
                 f"sim={len(collected['sim'])} "
-                f"xdc={len(collected['xdc'])} "
+                f"xdc={len(xdc_files)} "
                 f"top={top}")
 
             tcl_text = generate_tcl(
                 module,
                 collected['src'],
                 collected['sim'],
-                collected['xdc'],
+                xdc_files,
                 self.fpga_part,
                 top
             )

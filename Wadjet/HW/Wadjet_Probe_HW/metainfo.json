@@ -1,0 +1,9 @@
+{
+    "unit": "Wadjet",
+    "module": "Wadjet_Probe_HW",
+    "top": "wadjet_uart_probe",
+    "dependencies":
+    [
+        "Wadjet/HW/UART_HW"
+    ]
+}
