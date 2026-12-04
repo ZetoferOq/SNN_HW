@@ -60,9 +60,11 @@ See the `docs` directory to find out how to use project.
   - [X] Connecting to multiple modules.
 - [X] Add multi-producer support. (SW + HW)
 - [X] Prepare data for transmission: Add Sync bits (4 bytes `0xAABBCCDD`). (SW + HW)s
-- [ ] Logging received data into the .log text file. (SW)
+- [X] Logging received data into the text file. (SW)
 - [X] Charts plotter. (SW)
-- [ ] Make the Wadjet software more user‑friendly. Launch via File Explorer — no terminal required.
+- [X] Make the Wadjet software more user‑friendly. Launch via File Explorer — no terminal required.
+  **RESULT:** GUI with real-time plotting
+- [ ] Add traces reproducer
 
 ## Thoth
 - [ ] Implement signal reading from FPGA pin using Arduino. (SW + HW)
