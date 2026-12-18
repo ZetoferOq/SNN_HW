@@ -45,11 +45,23 @@ See the `docs` directory to find out how to use project.
 
 ## Sia
 
+### /Sia/Soma_Izh_Simpl_HW
+
+- [ ] Optimize the design
+
+### /Sia/STDP_HW
+
+- [ ] Optimize the design
+
+### /Sia/STP_HW
+
+- [ ] Optimize the design
+
 ### `/Sia/Soma_Izh_Simpl_HW` - Simplified version of Soma_Izh_HW
 
 - [ ] Implement the hardware module. (HW)
 - [ ] Find out how many neurons will fit on the chip (one-way connections) (Research)
-  - [ ] Soma_Izh_HW
+  - [ ] [Blocked] Soma_Izh_HW
   - [ ] [Blocked] Soma_Izh_Simpl_HW
 
 ## Wadjet
@@ -65,6 +77,7 @@ See the `docs` directory to find out how to use project.
 - [X] Make the Wadjet software more user‑friendly. Launch via File Explorer — no terminal required.
   **RESULT:** GUI with real-time plotting
 - [ ] Add traces reproducer
+- [ ] Add a flexible mode that allows the design to be run at a high frequency without trace collection and slows down at the “breakpoint” starting trace collection
 
 ## Thoth
 - [ ] Implement signal reading from FPGA pin using Arduino. (SW + HW)
@@ -72,6 +85,7 @@ See the `docs` directory to find out how to use project.
 
 ## Nets
 - [ ] Devise a useful network design based on available resources. (Research)
+  **RESULT:** 3x3 pictures pattern recognition (10-Neurons)
 
 ## Other
 - [X] Check the correctness of `clock_div`. Should it be implemented via `enable` bit? (Research) 
