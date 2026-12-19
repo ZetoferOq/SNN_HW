@@ -74,8 +74,9 @@ See the `docs` directory to find out how to use project.
 - [X] Prepare data for transmission: Add Sync bits (4 bytes `0xAABBCCDD`). (SW + HW)s
 - [X] Logging received data into the text file. (SW)
 - [X] Charts plotter. (SW)
-- [X] Make the Wadjet software more user‑friendly. Launch via File Explorer — no terminal required.
+- [X] Make the Wadjet software more user‑friendly. Launch via File Explorer - no terminal required.
   **RESULT:** GUI with real-time plotting
+- [ ] Improve GUI
 - [ ] Add traces reproducer
 - [ ] Add a flexible mode that allows the design to be run at a high frequency without trace collection and slows down at the “breakpoint” starting trace collection
 
